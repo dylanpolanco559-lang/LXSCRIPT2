@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 FINAL KEY 🔥</title>
+    <style>
+        body {
+            background: #0a0a0f;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: #0f0f17;
+            max-width: 500px;
+            width: 100%;
+            padding: 25px;
+            border-radius: 25px;
+            border: 1px solid #ffd70033;
+            text-align: center;
+        }
+        h1 {
+            color: #FFD700;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        .timer-box {
+            background: #000;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        .timer {
+            font-size: 2.5rem;
+            color: #FFD700;
+            font-weight: bold;
+            font-family: monospace;
+        }
+        .key {
+            background: #1a3a1a;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid #FFD700;
+        }
+        .key span {
+            font-size: 1.2rem;
+            color: #FFD700;
+            font-weight: bold;
+            word-break: break-all;
+        }
+        .copy-btn {
+            background: #FFD700;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .warning {
+            color: #ff8888;
+            font-size: 0.7rem;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔑 FINAL KEY 🔑</h1>
+        
+        <div class="timer-box">
+            <div>⏰ PRÓXIMO CAMBIO</div>
+            <div class="timer" id="timer">--:--:--</div>
+        </div>
+        
+        <div class="key">
+            <div>🔓 TU KEY ACTUAL:</div>
+            <span id="key">Cargando...</span>
+            <br>
+            <button class="copy-btn" onclick="copiarKey()">📋 COPIAR KEY</button>
+        </div>
+        
+        <div class="warning">⚠️ La key cambia automáticamente CADA HORA</div>
+    </div>
+
+    <script>
+        // TUS 100 KEYS
+        const keys = [
+            "Free_LXHUb_9k2m", "Free_LXHUb_4x7p", "Free_LXHUb_1q8z", "Free_LXHUb_5v3c", "Free_LXHUb_6w2n",
+            "Free_LXHUb_0r9t", "Free_LXHUb_3y5b", "Free_LXHUb_7u4e", "Free_LXHUb_2a6d", "Free_LXHUb_8s1j",
+            "Free_LXHUb_m4k9", "Free_LXHUb_p2x7", "Free_LXHUb_n5v3", "Free_LXHUb_q8w1", "Free_LXHUb_z6c4",
+            "Free_LXHUb_t9f2", "Free_LXHUb_g3h7", "Free_LXHUb_r5j8", "Free_LXHUb_l1y0", "Free_LXHUb_d4a6",
+            "Free_LXHUb_f7s2", "Free_LXHUb_k9u5", "Free_LXHUb_c3e8", "Free_LXHUb_x1w4", "Free_LXHUb_v6b9",
+            "Free_LXHUb_h8n2", "Free_LXHUb_j0m7", "Free_LXHUb_z4p1", "Free_LXHUb_q2l6", "Free_LXHUb_w9r3",
+            "Free_LXHUb_t5c8", "Free_LXHUb_y7f1", "Free_LXHUb_a3d6", "Free_LXHUb_u8g4", "Free_LXHUb_o2k9",
+            "Free_LXHUb_e5s7", "Free_LXHUb_i0n3", "Free_LXHUb_b4x2", "Free_LXHUb_m7v1", "Free_LXHUb_p9h6",
+            "Free_LXHUb_c1w8", "Free_LXHUb_r6z3", "Free_LXHUb_f2q5", "Free_LXHUb_g4t9", "Free_LXHUb_l8j2",
+            "Free_LXHUb_n0d7", "Free_LXHUb_y3k1", "Free_LXHUb_v5a4", "Free_LXHUb_h9u6", "Free_LXHUb_s7e2",
+            "Free_LXHUb_x1b8", "Free_LXHUb_o4c3", "Free_LXHUb_z6m9", "Free_LXHUb_w2p5", "Free_LXHUb_d8f1",
+            "Free_LXHUb_q0g7", "Free_LXHUb_k3r4", "Free_LXHUb_t7v2", "Free_LXHUb_9a5n", "Free_LXHUb_4j1y",
+            "Free_LXHUb_2e6h", "Free_LXHUb_8c0s", "Free_LXHUb_5l3x", "Free_LXHUb_7u9d", "Free_LXHUb_1p4b",
+            "Free_LXHUb_6m2k", "Free_LXHUb_0z8f", "Free_LXHUb_3g7w", "Free_LXHUb_f5c1", "Free_LXHUb_r9t4",
+            "Free_LXHUb_j2n7", "Free_LXHUb_y8q3", "Free_LXHUb_h4v0", "Free_LXHUb_a6k5", "Free_LXHUb_d1x9",
+            "Free_LXHUb_w3e7", "Free_LXHUb_s0b2", "Free_LXHUb_m7g6", "Free_LXHUb_p5z4", "Free_LXHUb_u8l1",
+            "Free_LXHUb_c2t9", "Free_LXHUb_n4r6", "Free_LXHUb_g9o3", "Free_LXHUb_v6i0", "Free_LXHUb_k1f5",
+            "Free_LXHUb_q7a8", "Free_LXHUb_x3d2", "Free_LXHUb_e0y4", "Free_LXHUb_z5j7", "Free_LXHUb_l2c6",
+            "Free_LXHUb_t8p1", "Free_LXHUb_r4m9", "Free_LXHUb_h0w3", "Free_LXHUb_b6u2", "Free_LXHUb_7k4v",
+            "Free_LXHUb_9s8n", "Free_LXHUb_2f5d", "Free_LXHUb_1g3a", "Free_LXHUb_0q6r", "Free_LXHUb_4x9c"
+        ];
+
+        function getKey() {
+            const now = new Date();
+            const start = new Date(2025, 0, 1);
+            const horas = Math.floor((now - start) / (1000 * 60 * 60));
+            return keys[horas % keys.length];
+        }
+
+        function actualizar() {
+            const key = getKey();
+            document.getElementById('key').innerText = key;
+            
+            const now = new Date();
+            const nextHour = new Date(now);
+            nextHour.setHours(now.getHours() + 1, 0, 0, 0);
+            const diff = nextHour - now;
+            const horas = Math.floor(diff / (1000 * 60 * 60));
+            const minutos = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('timer').innerHTML = `${horas.toString().padStart(2,'0')}:${minutos.toString().padStart(2,'0')}:${segundos.toString().padStart(2,'0')}`;
+        }
+
+        function copiarKey() {
+            const key = document.getElementById('key').innerText;
+            navigator.clipboard.writeText(key);
+            alert("✅ Key copiada: " + key);
+        }
+
+        actualizar();
+        setInterval(actualizar, 1000);
+    </script>
+</body>
+  </html>
